@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Forwarded ports no longer leave a listener behind on Windows. The editor calls the resolver's `tunnelFactory` detached from the resolver, so every forward took the relay path even over localhost and failed after it had started listening; the port stayed taken until the editor restarted, which in mirrored mode also kept WSL programs from binding it.
+- A relay that fails while being set up closes its listener.
+
 ## 0.0.2 (2026-10-21)
 
 - The fallback to the distribution's IP address now works: the server listens on all interfaces when the editor may connect through that address (`connectHost` `distroIp`, or `auto` in NAT mode) and stays on loopback in mirrored mode.

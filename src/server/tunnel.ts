@@ -57,12 +57,18 @@ export class WslTunnel implements vscode.Tunnel {
       server.once('error', reject);
       server.listen(localPort, '127.0.0.1', () => resolve());
     });
-    const address = server.address();
-    if (address && typeof address === 'object') {
-      tunnel.localAddress.port = address.port;
-    }
     tunnel.server = server;
-    logger.info(`Forwarding localhost:${tunnel.localAddress.port} -> ${targetHost}:${remoteAddress.port}`);
+    try {
+      const address = server.address();
+      if (address && typeof address === 'object') {
+        tunnel.localAddress.port = address.port;
+      }
+      logger.info(`Forwarding localhost:${tunnel.localAddress.port} -> ${targetHost}:${remoteAddress.port}`);
+    } catch (error) {
+      // the caller gets no tunnel to dispose, so the port must not stay taken
+      tunnel.dispose();
+      throw error;
+    }
     return tunnel;
   }
 

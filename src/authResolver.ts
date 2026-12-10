@@ -128,12 +128,14 @@ export class WslAuthorityResolver implements vscode.RemoteAuthorityResolver, vsc
     return '127.0.0.1';
   }
 
-  async tunnelFactory(tunnelOptions: vscode.TunnelOptions): Promise<vscode.Tunnel> {
+  // An arrow function: the editor keeps this function and calls it on its own tunnel service, so a method's
+  // `this` would not be the resolver (connectHost and logger would be undefined).
+  readonly tunnelFactory = async (tunnelOptions: vscode.TunnelOptions): Promise<vscode.Tunnel> => {
     if (this.connectHost === '127.0.0.1') {
       return WslTunnel.passthrough(tunnelOptions.remoteAddress);
     }
     return WslTunnel.relay(tunnelOptions.remoteAddress, this.connectHost, tunnelOptions.localAddressPort ?? 0, this.logger);
-  }
+  };
 
   private async offerRetry(distro: string, error: unknown): Promise<void> {
     const retry = 'Retry';
