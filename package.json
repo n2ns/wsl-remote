@@ -5,6 +5,7 @@
   "version": "0.0.3",
   "publisher": "n2ns",
   "license": "Apache-2.0",
+  "author": "N2NS Lab (https://n2ns.com)",
   "repository": {
     "type": "git",
     "url": "https://github.com/n2ns/wsl-remote.git"

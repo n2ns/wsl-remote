@@ -93,3 +93,7 @@ Apache-2.0. See [LICENSE](LICENSE).
 
 The proposed VS Code API declarations in `types/` retain their Microsoft copyright
 and [MIT license](LICENSES/vscode-MIT.txt).
+
+---
+
+Built by [N2NS Lab](https://n2ns.com).
